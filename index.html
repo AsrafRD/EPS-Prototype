@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Performance System (EPS)</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons (Lightweight SVG icons) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="./style.css?v=1">
+</head>
+<body>
+
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen active">
+        <div class="login-container">
+            <div class="login-brand">
+                <i class="ph ph-buildings logo-icon"></i>
+                <h2>Acme Corp EPS</h2>
+                <p>Employee Performance System</p>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label>Role / Username</label>
+                    <select id="login-role" required>
+                        <option value="" disabled selected>Select a role to demo</option>
+                        <option value="employee">Employee (Karyawan)</option>
+                        <option value="hod">Head of Division (HOD)</option>
+                        <option value="hr">HR Staff</option>
+                        <option value="head_hr">Head of HR</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" value="password" readonly>
+                    <small>Auto-filled for demo</small>
+                </div>
+                <button type="submit" class="btn btn-primary w-full">Sign In</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- App Shell (Dashboard Layout) -->
+    <div id="app-shell" class="screen">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <i class="ph ph-chart-line-up logo-icon"></i>
+                <h2>EPS</h2>
+            </div>
+            <div class="user-profile">
+                <div class="avatar" id="sidebar-avatar">E</div>
+                <div class="user-info">
+                    <div class="name" id="sidebar-name">John Doe</div>
+                    <div class="role" id="sidebar-role">Employee</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav" id="sidebar-nav">
+                <!-- Dynamically populated by JS based on role -->
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" id="logout-btn" class="nav-item">
+                    <i class="ph ph-sign-out"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="breadcrumb" id="topbar-breadcrumb">Dashboard</div>
+                <div class="topbar-actions">
+                    <button class="icon-btn"><i class="ph ph-bell"></i><span class="badge">3</span></button>
+                    <button class="icon-btn"><i class="ph ph-gear"></i></button>
+                </div>
+            </header>
+            
+            <main class="content-area" id="main-content">
+                <!-- Dynamically populated by JS based on selected menu -->
+            </main>
+        </div>
+    </div>
+
+    <script src="./app.js?v=1"></script>
+</body>
+</html>
